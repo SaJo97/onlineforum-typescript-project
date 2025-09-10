@@ -1,3 +1,63 @@
+🧵 Online Forum - React + TypeScript Project
+
+A simple online forum where users can:
+
+🔧 Features
+
+Create threads in different categories (THREAD or QNA)
+
+Post comments on threads
+
+View a list of all threads with basic information
+
+View detailed information about a thread along with its comments
+
+Store all data (threads and comments) in localStorage or a database so it persists after page reloads
+
+Register and log in
+
+Lock threads (only moderators or thread owners)
+
+Only logged-in users can interact with threads and comments
+
+In QNA threads, comments can be marked as the accepted answer
+
+👮 Permissions
+
+Users can only edit their own threads
+
+Users can be marked as moderators, allowing them to manage all data
+
+Only the creator of a QNA thread can mark a comment as the answer
+
+🏷️ Tags
+
+Threads can have multiple tags
+
+Tags are searchable and filterable in the thread list view
+
+Tags are displayed clearly for each thread
+
+🛠️ Built With
+
+React
+
+TypeScript
+
+React Router
+
+🚀 Getting Started
+📦 Installation
+npm install
+npm install react-router
+
+▶️ Running the App
+cd onlineforum-typescript-project
+npm start
+
+
+---------------------------------------
+
 # Getting Started with Create React App
 
 This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
