@@ -33,6 +33,9 @@ const ThreadDetail = ({ thread, comments, onAddComment }: Props) => {
 
   const canEdit = loggedInUser?.id === thread.creator.id;
 
+  const canDelete =
+    loggedInUser?.id === thread.creator.id || loggedInUser?.isModerator;
+
   const toggleLock = () => {
     if (!thread) return;
     updateThread({ ...thread, locked: !thread.locked });
@@ -188,19 +191,18 @@ const ThreadDetail = ({ thread, comments, onAddComment }: Props) => {
               )}
 
             {/* Ta bort kommentar */}
-            {loggedInUser?.id === thread.creator.id ||
-              (loggedInUser?.isModerator && (
-                <button
-                  className="delete-comment-btn"
-                  onClick={() => {
-                    if (window.confirm("Vill du ta bort kommentaren?")) {
-                      deleteComment(c.id);
-                    }
-                  }}
-                >
-                  Ta bort kommentar
-                </button>
-              ))}
+            {canDelete && (
+              <button
+                className="delete-comment-btn"
+                onClick={() => {
+                  if (window.confirm("Vill du ta bort kommentaren?")) {
+                    deleteComment(c.id);
+                  }
+                }}
+              >
+                Ta bort kommentar
+              </button>
+            )}
           </li>
         ))}
       </ul>
